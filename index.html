@@ -14,7 +14,7 @@ footer{border-top:1px solid #3a4142;margin-top:36px;padding:20px 0 40px;color:#a
 </style>
 <div class="til" role="group" aria-label="Til"><button data-l="uz">O'zbekcha</button><button data-l="ru">Русский</button><button data-l="en">English</button></div>
 <div class="tx"><img src="r/ot.svg" alt=""></div>
-<main class="w"><h1>SVU Shaxmat</h1><p class="l" data-t="l"></p><a class="y" id="y" href="https://github.com/humma20119-design/shaxmat/releases/latest/download/SVU_Shaxmat.apk" data-t="y"></a><p class="m" data-t="m"></p><p id="ios" data-t="ios" hidden></p></main>
+<main class="w"><h1>SVU Shaxmat</h1><p class="l" data-t="l"></p><a class="y" id="y" href="SVU_Shaxmat.apk" download data-t="y"></a><p class="m" data-t="m"></p><p id="ios" data-t="ios" hidden></p></main>
 <h2 class="w" data-t="h1"></h2><div class="r"><figure><img data-i="tahlil" alt="" loading="lazy" width="540" height="1080"><figcaption data-t="c1"></figcaption></figure><figure><img data-i="reja" alt="" loading="lazy" width="540" height="1080"><figcaption data-t="c2"></figcaption></figure><figure><img data-i="jang" alt="" loading="lazy" width="540" height="1080"><figcaption data-t="c3"></figcaption></figure></div>
 <section class="w"><h2 data-t="h2"></h2><ol><li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li></ol>
 <footer><div>© 2026 SVU. <span data-t="f1"></span> <a href="https://t.me/matematika_svu">Telegram @matematika_svu</a></div><div style="margin-top:6px"><span data-t="f2"></span> <a href="https://github.com/nmrugg/stockfish.js" data-t="f3"></a></div></footer></section>
@@ -25,5 +25,7 @@ en:{l:'Reviews your games, explains mistakes in plain words and tells you what t
 const set=l=>{document.documentElement.lang=l;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);document.querySelectorAll('[data-i]').forEach(e=>e.src=`r/${e.dataset.i}-${l}.webp`);document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))};
 document.querySelector('.til').onclick=e=>{const l=e.target.dataset.l;if(l)set(l)};
 const q=new URLSearchParams(location.search).get('til'),n=(navigator.language||'').slice(0,2);set(T[q]?q:n==='ru'?'ru':n==='en'?(/Tashkent|Samarkand/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)?'uz':'en'):'uz');
+// ilovadagi "Yangilash" shu sahifani ?olish=1 bilan ochadi: fayl o'zi tusha boshlaydi
+if(new URLSearchParams(location.search).has('olish')){history.replaceState(null,'',location.pathname+'?til='+document.documentElement.lang);setTimeout(()=>document.querySelector('#y').click(),600)}
 if(/iPhone|iPad/.test(navigator.userAgent))document.querySelector('#ios').hidden=false;
 </script></html>
